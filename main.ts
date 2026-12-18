@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // The whole entry is this one line: a midnight fridge raid framed as a
@@ -23,4 +23,13 @@ if (sentenceEnders.length !== 1 || !/[.!?]$/.test(LINE)) {
 
 const outputDir = process.env.OUTPUT_DIR || "/output";
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), LINE);
+const entryPath = join(outputDir, "entry.txt");
+writeFileSync(entryPath, LINE);
+
+// Read back and verify byte-for-byte, so a truncated or re-encoded
+// write can never pass silently as the submitted entry.
+const written = readFileSync(entryPath, "utf8");
+if (written !== LINE) {
+  throw new Error("entry.txt does not match the intended line");
+}
+console.log(`wrote ${written.length} chars to ${entryPath}`);
