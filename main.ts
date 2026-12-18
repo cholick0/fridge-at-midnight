@@ -1,0 +1,1 @@
+import{mkdirSync,writeFileSync}from"node:fs";import{join}from"node:path";const d=process.env.OUTPUT_DIR||"/output";mkdirSync(d,{recursive:true});writeFileSync(join(d,"entry.txt"),"Opening the fridge at midnight is an elevator ride with the leftovers: nobody talks, everyone knows why I'm there, and I leave holding the cheese.");
